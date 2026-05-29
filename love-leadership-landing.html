@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Love Leadership Program – Marcella Kuijpers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #8B3A5A;
+    --crimson-deep: #6B2448;
+    --crimson-light: #A04870;
+    --cream: #F5F0E8;
+    --cream-warm: #EDE5D5;
+    --cream-dark: #D9CEBC;
+    --charcoal: #1C1410;
+    --text: #2A1F18;
+    --text-muted: #6B5C50;
+    --white: #FDFAF5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--crimson-deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(139,42,42,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 48px;
+    max-width: 420px;
+    line-height: 1.8;
+  }
+
+  .hero-taglines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 56px;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(245,240,232,0.55);
+    letter-spacing: 0.5px;
+  }
+
+  .hero-tagline strong {
+    color: rgba(245,240,232,0.9);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--crimson-deep);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 44px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+  }
+
+  .btn-primary:hover {
+    background: var(--cream-warm);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+
+  .hero-visual {
+    position: relative;
+    background: linear-gradient(135deg, #4a1535 0%, #8B3A5A 100%);
+    overflow: hidden;
+  }
+
+  .hero-visual::after {
+    content: 'THE LOVE LEADERSHIP PROGRAM';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) rotate(-90deg);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 8px;
+    color: rgba(245,240,232,0.15);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  .hero-visual-inner {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 30% 70%, rgba(245,240,232,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(245,240,232,0.03) 0%, transparent 40%);
+  }
+
+  /* SECTION STYLES */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* INTRO QUOTE */
+  .intro-quote {
+    background: var(--cream);
+    padding: 100px 60px;
+    text-align: center;
+  }
+
+  .intro-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--crimson-deep);
+    line-height: 1.4;
+    max-width: 850px;
+    margin: 0 auto 32px;
+  }
+
+  .intro-quote p {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* PAIN SECTION */
+  .pain {
+    background: var(--white);
+    padding: 120px 0;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 72px;
+    background: var(--cream-dark);
+  }
+
+  .pain-col {
+    background: var(--white);
+    padding: 56px 52px;
+  }
+
+  .pain-col-header {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 36px;
+    font-weight: 500;
+  }
+
+  .pain-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+
+  .pain-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--crimson);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 9px;
+  }
+
+  .pain-item p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .pain-item p strong {
+    font-weight: 500;
+  }
+
+  .pain-col.dark {
+    background: var(--crimson-deep);
+  }
+
+  .pain-col.dark .pain-col-header {
+    color: rgba(245,240,232,0.5);
+  }
+
+  .pain-col.dark .pain-dot {
+    background: var(--cream);
+  }
+
+  .pain-col.dark p {
+    color: rgba(245,240,232,0.85);
+  }
+
+  /* SECTION HEADING */
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--crimson-deep);
+  }
+
+  .section-heading em {
+    font-style: italic;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--crimson-light);
+    margin-bottom: 20px;
+    font-weight: 500;
+    display: block;
+  }
+
+  /* FOR WHOM */
+  .for-whom {
+    background: var(--cream);
+    padding: 120px 0;
+  }
+
+  .for-whom-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .for-whom-list {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .for-whom-item {
+    border-left: 2px solid var(--crimson);
+    padding-left: 24px;
+  }
+
+  .for-whom-item p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .for-whom-item p em {
+    font-style: italic;
+    color: var(--crimson);
+  }
+
+  .recognizable-box {
+    background: var(--crimson-deep);
+    padding: 48px;
+    margin-top: 20px;
+  }
+
+  .recognizable-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+
+  .recognizable-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .recognizable-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .recognizable-item .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: rgba(245,240,232,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 28px;
+  }
+
+  .recognizable-item p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.8);
+    line-height: 1.7;
+  }
+
+  /* SOLUTION */
+  .solution {
+    background: var(--white);
+    padding: 120px 0;
+  }
+
+  .solution-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .solution-text {
+    max-width: 680px;
+    margin-top: 48px;
+  }
+
+  .solution-text p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .solution-text p strong {
+    font-weight: 500;
+    color: var(--crimson-deep);
+  }
+
+  .solution-highlight {
+    border-top: 1px solid var(--cream-dark);
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 40px 0;
+    margin: 56px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .solution-highlight-item {
+    text-align: center;
+  }
+
+  .solution-highlight-item .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--crimson);
+    line-height: 1;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .solution-highlight-item p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  /* WHAT YOU GET */
+  .what-you-get {
+    background: var(--crimson-deep);
+    padding: 120px 0;
+  }
+
+  .what-you-get .section-heading {
+    color: var(--cream);
+  }
+
+  .what-you-get .section-label {
+    color: rgba(245,240,232,0.5);
+  }
+
+  .wyginner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .wyg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 72px;
+    background: rgba(245,240,232,0.1);
+  }
+
+  .wyg-item {
+    background: rgba(74,16,16,0.6);
+    padding: 44px 36px;
+    transition: background 0.3s;
+  }
+
+  .wyg-item:hover {
+    background: rgba(74,16,16,0.85);
+  }
+
+  .wyg-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .wyg-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .wyg-item p {
+    font-size: 14px;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.7;
+  }
+
+  /* RESULTS */
+  .results {
+    background: var(--cream);
+    padding: 120px 0;
+  }
+
+  .results-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .results-statements {
+    margin-top: 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .result-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+
+  .result-row:first-child {
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .result-col {
+    padding: 40px 48px;
+  }
+
+  .result-col:first-child {
+    border-right: 1px solid var(--cream-dark);
+  }
+
+  .result-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .result-col p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .result-col.highlight {
+    background: var(--crimson-deep);
+  }
+
+  .result-col.highlight .result-label {
+    color: rgba(245,240,232,0.5);
+  }
+
+  .result-col.highlight p {
+    color: var(--cream);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--white);
+    padding: 120px 0;
+  }
+
+  .test-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 72px;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    padding: 44px;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px;
+    color: var(--crimson);
+    opacity: 0.15;
+    position: absolute;
+    top: -10px;
+    left: 28px;
+    line-height: 1;
+  }
+
+  .testimonial-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+  }
+
+  .testimonial-name {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--crimson);
+    font-style: normal !important;
+    font-weight: 500;
+  }
+
+  .testimonial-card.featured {
+    background: var(--crimson-deep);
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .testimonial-card.featured::before {
+    color: var(--cream);
+  }
+
+  .testimonial-card.featured p {
+    color: rgba(245,240,232,0.9);
+    font-size: 22px;
+  }
+
+  .testimonial-card.featured .testimonial-name {
+    color: rgba(245,240,232,0.5);
+  }
+
+  .testimonial-featured-right {
+    padding-left: 48px;
+    border-left: 1px solid rgba(245,240,232,0.15);
+  }
+
+  .testimonial-featured-right h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+
+  .testimonial-featured-right p {
+    font-size: 14px !important;
+    font-style: normal !important;
+    color: rgba(245,240,232,0.65) !important;
+    font-family: 'Jost', sans-serif !important;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--cream);
+    padding: 120px 0;
+  }
+
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-left {
+    position: sticky;
+    top: 40px;
+  }
+
+  .about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, #8B3A5A 0%, #6B2448 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-photo-placeholder::after {
+    content: 'MARCELLA\nKUIJPERS';
+    position: absolute;
+    bottom: 32px;
+    left: 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.9);
+    line-height: 1.2;
+    white-space: pre;
+  }
+
+  .about-right {
+    padding-top: 20px;
+  }
+
+  .about-right .section-label {
+    margin-bottom: 8px;
+  }
+
+  .about-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .about-right p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .about-right p strong {
+    color: var(--crimson-deep);
+    font-weight: 500;
+  }
+
+  .credentials {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .credential {
+    background: var(--white);
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-left: 2px solid var(--crimson);
+  }
+
+  /* INVESTMENT */
+  .investment {
+    background: var(--crimson-deep);
+    padding: 120px 0;
+    text-align: center;
+  }
+
+  .investment .section-label {
+    color: rgba(245,240,232,0.5);
+  }
+
+  .investment .section-heading {
+    color: var(--cream);
+  }
+
+  .price-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    max-width: 800px;
+    margin: 64px auto 0;
+    background: rgba(245,240,232,0.1);
+    text-align: left;
+  }
+
+  .price-card {
+    background: rgba(74,16,16,0.5);
+    padding: 52px 44px;
+  }
+
+  .price-card.featured {
+    background: var(--cream);
+  }
+
+  .price-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .price-card.featured .price-label {
+    color: var(--text-muted);
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .price-card.featured .price-amount {
+    color: var(--crimson-deep);
+  }
+
+  .price-note {
+    font-size: 14px;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.6;
+  }
+
+  .price-card.featured .price-note {
+    color: var(--text-muted);
+  }
+
+  .price-badge {
+    display: inline-block;
+    background: var(--crimson);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .price-deadline {
+    margin-top: 48px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .price-deadline strong {
+    color: var(--cream);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--cream);
+    padding: 120px 0;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--crimson-deep);
+    margin-bottom: 32px;
+  }
+
+  .cta h2 em {
+    font-style: italic;
+  }
+
+  .cta p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 56px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    background: var(--crimson-deep);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 22px 60px;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+  }
+
+  .btn-cta:hover {
+    background: var(--crimson);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(107,26,26,0.3);
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* FAQ */
+  .faq {
+    background: var(--white);
+    padding: 100px 0;
+  }
+
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--cream-dark);
+    padding: 32px 0;
+  }
+
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--crimson-deep);
+    margin-bottom: 14px;
+  }
+
+  .faq-a {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--crimson-deep);
+    padding: 60px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 1px;
+  }
+
+  footer a {
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover {
+    color: var(--cream);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text > * {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.4s; }
+  .hero-taglines { animation-delay: 0.55s; }
+  .btn-primary { animation-delay: 0.7s; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .hero-text {
+      padding: 80px 32px 60px;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    .section-inner,
+    .wyginner,
+    .results-inner,
+    .test-inner,
+    .about-inner,
+    .faq-inner,
+    .solution-inner {
+      padding: 0 28px;
+    }
+
+    .pain-grid,
+    .wyg-grid,
+    .for-whom-inner,
+    .price-cards,
+    .testimonials-grid,
+    .result-row,
+    .about-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .pain-col { padding: 40px 28px; }
+    .result-col:first-child { border-right: none; border-bottom: 1px solid var(--cream-dark); }
+    .testimonial-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .testimonial-featured-right { border-left: none; border-top: 1px solid rgba(245,240,232,0.15); padding-left: 0; padding-top: 32px; }
+    .cta-inner { padding: 0 28px; }
+    .credentials { grid-template-columns: 1fr; }
+    .solution-highlight { grid-template-columns: 1fr; gap: 24px; }
+    footer { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Marcella Kuijpers · Groepsprogramma</p>
+    <h1 class="hero-title">The Love<br><em>Leadership</em><br>Program</h1>
+    <p class="hero-subtitle">Je runt een bedrijf of bent high-performance in je werk. Maar in je relatie? Onderhandel je over kruimels.</p>
+    <div class="hero-taglines">
+      <p class="hero-tagline"><strong>Verbinding,</strong> zonder jezelf te verliezen.</p>
+      <p class="hero-tagline"><strong>Rust,</strong> zonder je mond te houden.</p>
+      <p class="hero-tagline"><strong>Liefde,</strong> zonder aanpassen.</p>
+    </div>
+    <a href="#inschrijven" class="btn-primary">Ik doe mee</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner"></div>
+  </div>
+</section>
+
+<!-- INTRO QUOTE -->
+<section class="intro-quote">
+  <blockquote>
+    "Je bent zo goed in je werk, maar dit stuk krijg je maar niet onder controle."
+  </blockquote>
+  <p>Herkenbaar? Dan is dit voor jou.</p>
+</section>
+
+<!-- PAIN SECTION -->
+<section class="pain">
+  <div class="section-inner">
+    <span class="section-label">Herken jij dit?</span>
+    <h2 class="section-heading">Overdag neem je de leiding.<br><em>Thuis geef je 'm uit handen.</em></h2>
+    <div class="pain-grid">
+      <div class="pain-col">
+        <p class="pain-col-header">In je business of werk</p>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Je zegt precies wat er moet gebeuren en wordt betaald voor jouw mening.</p>
+        </div>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Je bent een rolmodel voor mensen om je heen.</p>
+        </div>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Je verwacht dat mensen je serieus nemen — en dat gebeurt ook.</p>
+        </div>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Je tolereert gedrag <strong>niet</strong> — je zegt gewoon 'nee'.</p>
+        </div>
+      </div>
+      <div class="pain-col dark">
+        <p class="pain-col-header">In je relatie</p>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Hoor je jezelf zeggen "is goed, maakt niet uit" — terwijl het wél uitmaakt.</p>
+        </div>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>'s Avonds lig je verdrietig in bed met dezelfde vraag: Waarom loopt het steeds zo?</p>
+        </div>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Verlaag je je standaard zodra je een beetje aandacht krijgt.</p>
+        </div>
+        <div class="pain-item">
+          <span class="pain-dot"></span>
+          <p>Tolereer je gedrag waar je op je werk allang 'nee' had gezegd.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom">
+  <div class="for-whom-inner">
+    <div>
+      <span class="section-label">Voor wie</span>
+      <h2 class="section-heading">Voor de carrièrevrouw <em>die meer verdient.</em></h2>
+      <div class="for-whom-list">
+        <div class="for-whom-item">
+          <p>Een relatie wilt die haar ondersteunt, laat groeien en <em>geen rem is</em>.</p>
+        </div>
+        <div class="for-whom-item">
+          <p>Voelt dat haar relatie haar rem is — en weet dat <em>zijzelf</em> de sleutel tot verandering is.</p>
+        </div>
+        <div class="for-whom-item">
+          <p>Bereid is om te groeien en keuzes te maken voor <em>haarzelf én</em> de mensen om haar heen.</p>
+        </div>
+        <div class="for-whom-item">
+          <p>In de kern geen onzekere vrouw is — maar <em>bij hem verschuift er iets</em> en voelt: dit klopt niet voor mij.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="recognizable-box">
+        <h3>Wat jou typeert</h3>
+        <div class="recognizable-items">
+          <div class="recognizable-item">
+            <span class="num">01</span>
+            <p>Je bent scherp en analytisch, ziet altijd wat er speelt bij anderen — behalve op het moment dat híj tegenover je zit.</p>
+          </div>
+          <div class="recognizable-item">
+            <span class="num">02</span>
+            <p>Hulp vragen voelt als zwak. Je wil alles zelf oplossen — waardoor hij geen idee heeft wat jouw behoeften zijn.</p>
+          </div>
+          <div class="recognizable-item">
+            <span class="num">03</span>
+            <p>Je weet precies wat je anders wil zeggen — maar in het moment blokkeer je en ben je bang voor zijn afwijzing.</p>
+          </div>
+          <div class="recognizable-item">
+            <span class="num">04</span>
+            <p>Je hebt al therapie, coaching, EMDR of cursussen gedaan. Je weet waar het vandaan komt — maar valt toch steeds terug.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="solution-inner">
+    <span class="section-label">De oplossing</span>
+    <h2 class="section-heading">Het gaat niet om hem.<br><em>Het gaat om wat jij onbewust doet.</em></h2>
+    <div class="solution-text">
+      <p>De oplossing zit in het herstellen van de <strong>emotionele verbinding</strong> die je bent kwijtgeraakt — met je partner én met jezelf.</p>
+      <p>Het gaat over wat je onbewust doet, vanuit wat je vroeger ooit hebt geleerd. In hoe jouw systeem reageert op afstand, afwijzing, en verlies van verbinding.</p>
+      <p>En zolang je dat niet doorziet — <strong>blijf je hetzelfde doen, hoe bewust je ook bent.</strong></p>
+      <p>De oplossing zit niet in nog een boek over communicatie. Niet in iemand die zegt "je moet gewoon je grenzen aangeven". En zeker niet in hém willen veranderen.</p>
+    </div>
+    <div class="solution-highlight">
+      <div class="solution-highlight-item">
+        <span class="big">5</span>
+        <p>weken intensief groepsprogramma</p>
+      </div>
+      <div class="solution-highlight-item">
+        <span class="big">Live</span>
+        <p>online sessies met hotseat coaching</p>
+      </div>
+      <div class="solution-highlight-item">
+        <span class="big">Nu</span>
+        <p>direct resultaat, niet pas achteraf</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="what-you-get">
+  <div class="wyginner">
+    <span class="section-label">Wat je krijgt</span>
+    <h2 class="section-heading" style="color: var(--cream);">The Love Leadership<br><em>Program</em></h2>
+    <div class="wyg-grid">
+      <div class="wyg-item">
+        <div class="wyg-num">01</div>
+        <h3>5 Weken Groepscoaching</h3>
+        <p>Vijf online live sessies van 1,5 tot 2 uur, verspreid over de weken zodat je de tijd hebt om te integreren en te oefenen.</p>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">02</div>
+        <h3>Hotseat Coaching</h3>
+        <p>Elke week de kans om persoonlijk met Marcella te sparren over wat er bij jou speelt — direct en to the point.</p>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">03</div>
+        <h3>WhatsApp Coaching</h3>
+        <p>3 dagen per week WhatsApp coaching voor je snelle vragen en de momenten dat je direct een spiegel nodig hebt.</p>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">04</div>
+        <h3>Transformerende Oefeningen</h3>
+        <p>Oefeningen die leiden tot direct resultaat — niet pas achteraf, maar op het moment zelf dat het spannend wordt.</p>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">05</div>
+        <h3>Veilige Community</h3>
+        <p>Een groep gelijkgestemde vrouwen waar je kunt oefenen, spiegelen en groeien. Herkenning is kracht.</p>
+      </div>
+      <div class="wyg-item">
+        <div class="wyg-num">06</div>
+        <h3>VIP Optie: 1:1 Sessie</h3>
+        <p>Optioneel: plan een individuele 90-minuten sessie met Marcella om dieper in te zoomen op één thema dat jij kiest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="results-inner">
+    <span class="section-label">Het resultaat</span>
+    <h2 class="section-heading">Na 5 weken voel jij je <em>veilig, gewild en gezien.</em></h2>
+    <div class="results-statements">
+      <div class="result-row">
+        <div class="result-col">
+          <span class="result-label">Niet meer</span>
+          <p>Twee versies van jezelf — één in je business, één in je relatie.</p>
+        </div>
+        <div class="result-col highlight">
+          <span class="result-label">Maar</span>
+          <p>Één vrouw. Die staat. Overal.</p>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-col">
+          <span class="result-label">Niet meer</span>
+          <p>Woorden inslikken, op eieren lopen, jezelf kwijtraken.</p>
+        </div>
+        <div class="result-col highlight">
+          <span class="result-label">Maar</span>
+          <p>Jezelf uitspreken tegen je partner — zonder gedoe, spanning of ruzie erna.</p>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-col">
+          <span class="result-label">Niet meer</span>
+          <p>Geen strijd, geen trekken of aanpassen.</p>
+        </div>
+        <div class="result-col highlight">
+          <span class="result-label">Maar</span>
+          <p>Een relatie die voelt als een team — waarin jullie allebei sterk staan.</p>
+        </div>
+      </div>
+      <div class="result-row">
+        <div class="result-col">
+          <span class="result-label">Niet meer</span>
+          <p>Twee stappen vooruit en drie terug.</p>
+        </div>
+        <div class="result-col highlight">
+          <span class="result-label">Maar</span>
+          <p>Stabiliteit, vertrouwen en emotionele rust. En kriebels in je relatie — omdat jij trouw blijft aan jezelf.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-inner">
+    <span class="section-label">Wat anderen zeiden</span>
+    <h2 class="section-heading"><em>Echte resultaten</em> van vrouwen zoals jij.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card featured">
+        <div style="position:relative; z-index:1;">
+          <p>De theorie in sessie 1 gaf mij — voor het eerst sinds alle therapieën die ik had vanaf mijn 15e — zoveel rust en inzicht. Waar ik normaal heel reactief ben, kon ik het nu steeds heel erg bij mezelf houden. De afgelopen weken: nul ruzie geweest.</p>
+          <span class="testimonial-name">— Gwen</span>
+        </div>
+        <div class="testimonial-featured-right">
+          <h3>Van 'ik weet het wel' naar 'ik doe het nu anders'</h3>
+          <p>Dat is het verschil dat dit programma maakt. Niet meer inzicht — maar het moment zelf anders aanpakken.</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>Het inzicht hoe je je afweermechanismen inzet om oude pijn niet te voelen — al na 2 sessies: mindblowing.</p>
+        <span class="testimonial-name">— Patricia</span>
+      </div>
+      <div class="testimonial-card">
+        <p>Sinds mijn start bij Marcella ben ik onbewust anders gaan reageren op dezelfde situaties. Ik reageer zachter en kan sneller uit de 'trace' stappen. De innerlijke onrust komt uit oude kindpijn — dit heeft niets met mijn vriend te maken.</p>
+        <span class="testimonial-name">— Deelnemer</span>
+      </div>
+      <div class="testimonial-card">
+        <p>De kindboodschappen zijn erg herkenbaar. Het is voor mij prettig om bepaald gedrag te kunnen plaatsen — dat het dáár vandaan komt. Ik ben in een paar weken van 'onbewust onbekwaam' naar 'bewust onbekwaam' gegaan.</p>
+        <span class="testimonial-name">— H.</span>
+      </div>
+      <div class="testimonial-card">
+        <p>Vandaag op mijn werk mijn grens uitgesproken naar een strategisch manager — heel rustig en beheerst. Dat had ik voorheen niet gedaan of met heel veel emotie. Ik kreeg na afloop complimenten van andere managers.</p>
+        <span class="testimonial-name">— Deelnemer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="about-photo-placeholder"></div>
+    </div>
+    <div class="about-right">
+      <span class="section-label">Over Marcella</span>
+      <p class="about-name">Psycholoog · Coach · Verzuimadviseur</p>
+      <p>Met ruim 14 jaar ervaring begeleid ik high-performance en ondernemende vrouwen die toe zijn aan hun volgende laag — door de relatie met zichzelf te verdiepen en keuzes te maken die écht kloppen.</p>
+      <p>Mijn cliënten zijn vrouwen die van buiten functioneren, maar van binnen merken dat ze zichzelf ergens zijn kwijtgeraakt. Vrouwen die veel dragen, zich aanpassen en verantwoordelijkheid nemen — en voelen dat het tijd is om het anders te doen.</p>
+      <p>In mijn begeleiding combineer ik <strong>diep psychologisch inzicht met praktische toepasbaarheid</strong>. Mijn methode draait niet om harder werken of jezelf even 'fixen', maar om jezelf te herprogrammeren naar de next-level versie van jou die al in je zit.</p>
+      <p>Dit herken ik maar al te goed uit eigen ervaring — ik koos lang voor de norm, werkte mezelf kapot en ontdekte pas later wat écht vrijheid betekent. Nu deel ik dat met de vrouwen die ik begeleid.</p>
+      <div class="credentials">
+        <div class="credential">HBO Psychologie</div>
+        <div class="credential">HBO HRM</div>
+        <div class="credential">NLP Practitioner</div>
+        <div class="credential">Transactionele Analyse</div>
+        <div class="credential">Systemisch Werk</div>
+        <div class="credential">PRI & Enneagrammen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment" id="inschrijven">
+  <div style="max-width:1100px; margin:0 auto; padding:0 60px;">
+    <span class="section-label">Investering</span>
+    <h2 class="section-heading">Kies jouw manier<br><em>van instappen.</em></h2>
+    <div class="price-cards">
+      <div class="price-card">
+        <span class="price-label">Eenmalig</span>
+        <div class="price-amount">€777</div>
+        <p class="price-note">Incl. BTW · Eenmalige betaling<br>Early bird t/m maandag 1 juni</p>
+      </div>
+      <div class="price-card featured">
+        <span class="price-badge">Meest gekozen</span>
+        <span class="price-label">In termijnen</span>
+        <div class="price-amount">3 × €259</div>
+        <p class="price-note">Incl. BTW · Totaal €777<br>Early bird t/m maandag 1 juni</p>
+      </div>
+    </div>
+    <p class="price-deadline">Vanaf <strong>2 juni</strong> wordt de prijs €888,–</p>
+    <div style="margin-top: 56px;">
+      <a href="JOUW_PLUG_AND_PAY_LINK_HIER" class="btn-primary" style="font-size:13px; padding:20px 56px;">Ja, ik doe mee →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <h2>Dit is <em>jouw</em><br>moment.</h2>
+    <p>Het kan echt lichter, leuker en liefdevoller dan je nu misschien gelooft. Maar niet door nog langer te wachten, te hopen of aan te passen. Verandering vraagt dat jij besluit te bewegen.</p>
+    <a href="JOUW_PLUG_AND_PAY_LINK_HIER" class="btn-cta">Ik schrijf me in</a>
+    <p class="cta-sub">Of stuur een DM op Instagram als je eerst wil checken of je een match bent.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <span class="section-label">Vragen</span>
+    <h2 class="section-heading" style="font-size: clamp(28px,4vw,44px); margin-bottom:48px;">Alles wat je wil weten.</h2>
+    <div class="faq-item">
+      <p class="faq-q">Wanneer starten we?</p>
+      <p class="faq-a">We starten op woensdag 3 juni. De sessies vinden om de week plaats op maandagavond en woensdagavond. Data: Woe 3 juni — Ma 8 juni — Woe 17 juni — Ma 22 juni — Woe 1 juli.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">Hoe lang duren de sessies?</p>
+      <p class="faq-a">De sessies duren 1,5 tot 2 uur per keer.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">Wat als ik er een keer niet live bij kan zijn?</p>
+      <p class="faq-a">Geen stress — je houdt toegang tot alle replays. Je kunt de sessies dus in je eigen tijd terugkijken.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">Hoe werkt het oefenen tussen de sessies door?</p>
+      <p class="faq-a">Al het oefenmateriaal staat in een online omgeving waar je continu toegang tot hebt. Daarnaast heb je 3 dagen per week de mogelijkheid om vragen te stellen via WhatsApp coaching.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">Is dit ook voor mij als ik single ben?</p>
+      <p class="faq-a">Absoluut. Alles wat je leert sijpelt door in ál je relaties — met vrienden, familie, collega's en bovenal met jezelf. Je hoeft niet in een relatie te zijn om hier enorm veel uit te halen.</p>
+    </div>
+    <div class="faq-item">
+      <p class="faq-q">Wil je weten of je een match bent?</p>
+      <p class="faq-a">Stuur Marcella een DM op Instagram: <a href="https://www.instagram.com/marcellakuijpers" target="_blank" style="color: var(--crimson); text-decoration: none;">@marcellakuijpers</a> — of schrijf je direct in via de knop hierboven.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Marcella Kuijpers &nbsp;·&nbsp; <a href="https://www.instagram.com/marcellakuijpers" target="_blank">Instagram</a></p>
+</footer>
+
+</body>
+</html>
